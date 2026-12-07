@@ -1,8 +1,9 @@
 # Computer Networks Lab
 
-C programs for the Computer Networks practical list. Everything is plain C. The
-socket programs use the Berkeley socket calls and compile on both Linux and
-Windows (Winsock), the rest need no network at all.
+C programs for the Computer Networks practical list, plus a C++ version of
+every one of them in `cpp/` that is shorter and easier to read. The socket
+programs use the Berkeley socket calls and compile on both Linux and Windows
+(Winsock), the rest need no network at all.
 
 ## Build
 
@@ -10,13 +11,33 @@ Linux or MinGW:
 
     make
 
+The C++ versions:
+
+    make -C cpp
+
 On Windows link Winsock:
 
     gcc sockets\tcp_hello_server.c -o server.exe -lws2_32
     gcc sockets\tcp_hello_client.c -o client.exe -lws2_32
 
+    g++ cpp\sockets\tcp_hello_server.cpp -o server.exe -lws2_32
+    g++ cpp\sockets\tcp_hello_client.cpp -o client.exe -lws2_32
+
 Every socket program accepts the peer IP as the first argument, for example
 `./tcp_hello_client 192.168.1.5`. Without an argument it uses 127.0.0.1.
+
+## C and C++ versions
+
+`cpp/` holds the same 21 programs written the C++ way: `std::string` instead of
+char buffers, `std::cin` and `std::cout` instead of printf and scanf,
+`std::thread` instead of pthread or CreateThread, `std::map` for the DNS table,
+and `std::istringstream` for parsing the calculator input. The platform
+boilerplate lives once in `cpp/sockets/net.h` instead of being copied into
+every file.
+
+Both versions speak the same wire protocol and use the same ports, so a C
+client can talk to a C++ server and the other way round. Only run one at a
+time, since they bind the same ports.
 
 ## Ports
 
